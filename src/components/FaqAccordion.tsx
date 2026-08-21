@@ -91,7 +91,7 @@ const defaultFaqs = [
   {
     id: 'faq-4',
     question: 'Is data isolated between different societies?',
-    answer: 'Yes! Our platform provides strict multi-tenant isolation. Supervisors, technicians, and board members can only see complaints, members, and audit logs within their assigned society.',
+    answer: 'Yes! Our platform provides strict multi-tenant isolation. Supervisors, fieldCoordinators, and board members can only see complaints, members, and audit logs within their assigned society.',
     enabled: true,
   },
   {

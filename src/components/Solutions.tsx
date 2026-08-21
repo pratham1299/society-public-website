@@ -10,7 +10,7 @@ export function Solutions({ solutions }: SolutionsProps) {
   const title = solutions?.title || 'Tailored Operations Workflows for Every Role';
   const subtitle =
     solutions?.subtitle ||
-    'Empower residents, supervisors, specialized field technicians, and facility board management with dedicated interfaces.';
+    'Empower residents, supervisors, specialized field fieldCoordinators, and facility board management with dedicated interfaces.';
   const rawItems = solutions?.items || [];
   const items = (rawItems.length > 0 ? rawItems : defaultSolutions).filter((i: any) => i.enabled !== false);
 
@@ -102,27 +102,27 @@ const defaultSolutions = [
     id: 'sol-1',
     targetAudience: 'Residents',
     title: 'Seamless Service Experience',
-    description: 'Raise maintenance requests in seconds with photo proof, track live technician assignment, and rate service quality upon completion.',
+    description: 'Raise maintenance requests in seconds with photo proof, track live field coordinator assignment, and rate service quality upon completion.',
     icon: 'Home',
     benefits: [
       'CSC Hotline & WhatsApp Quick Connect',
       'Instant photo & media upload for complaints',
-      'Live status notifications & technician location',
+      'Live status notifications & field coordinator location',
       'Workmanship rating & feedback score',
     ],
     enabled: true,
   },
   {
     id: 'sol-2',
-    targetAudience: 'Technicians',
+    targetAudience: 'FieldCoordinators',
     title: 'Field Worker Task Management',
-    description: 'Dedicated mobile workflow for on-site technicians to receive assigned complaints, update progress, and log labour hours.',
+    description: 'Dedicated mobile workflow for on-site field coordinators to receive assigned complaints, update progress, and log field coordinator hours.',
     icon: 'Wrench',
     benefits: [
       'Clear daily task queue with priority tags',
       'Instant supervisor dispatch alerts',
       'Before & after photo verification',
-      'Parts request & labour task delegation',
+      'Parts request & field coordinator task delegation',
     ],
     enabled: true,
   },
@@ -130,7 +130,7 @@ const defaultSolutions = [
     id: 'sol-3',
     targetAudience: 'Supervisors',
     title: 'Ground Operations Control',
-    description: 'Manage complaints, allocate technicians, monitor SLA risks, and maintain society-level operational quality.',
+    description: 'Manage complaints, allocate fieldCoordinators, monitor SLA risks, and maintain society-level operational quality.',
     icon: 'UserCheck',
     benefits: [
       'Society-scoped real-time dispatch desk',

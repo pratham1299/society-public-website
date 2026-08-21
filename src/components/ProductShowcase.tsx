@@ -187,7 +187,7 @@ const defaultShowcaseItems = [
   {
     id: 'show-2',
     title: 'Client Service Cell Dispatch Desk',
-    description: 'Interactive ticket allocation view with SLA deadlines and technician workloads.',
+    description: 'Interactive ticket allocation view with SLA deadlines and field coordinator workloads.',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&h=562&q=80',
     imageAlt: 'Complaint Lifecycle View',
     category: 'CSC Dispatch',
@@ -195,7 +195,7 @@ const defaultShowcaseItems = [
   },
   {
     id: 'show-3',
-    title: 'Workforce & Technicians Roster',
+    title: 'Workforce & Field Coordinators Roster',
     description: 'Specialized workforce dispatch tree showing electricians, plumbers, and fire safety officers.',
     imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&h=562&q=80',
     imageAlt: 'Workforce Dispatch View',

@@ -78,15 +78,15 @@ const defaultSteps = [
   },
   {
     stepNumber: 3,
-    title: 'Technician Dispatch & Execution',
-    description: 'Supervisor assigns specialized technician who receives push alerts and executes on-site work.',
+    title: 'FieldCoordinator Dispatch & Execution',
+    description: 'Supervisor assigns specialized field coordinator who receives push alerts and executes on-site work.',
     icon: 'Wrench',
     enabled: true,
   },
   {
     stepNumber: 4,
     title: 'Verification & Quality Sign-Off',
-    description: 'Technician uploads completion photo; resident approves and submits feedback rating.',
+    description: 'FieldCoordinator uploads completion photo; resident approves and submits feedback rating.',
     icon: 'CheckCircle2',
     enabled: true,
   },
