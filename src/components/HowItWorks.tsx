@@ -1,57 +1,44 @@
 import { DynamicIcon } from './DynamicIcon';
-import { ArrowRight } from 'lucide-react';
 
 interface HowItWorksProps {
   howItWorks: any;
 }
 
 export function HowItWorks({ howItWorks }: HowItWorksProps) {
-  const title = howItWorks?.title || 'Operational Workflow & Dispatch Pipeline';
-  const subtitle = howItWorks?.subtitle || 'A structured, automated 4-step process from service request to verified resolution.';
+  const title = howItWorks?.title || 'How Our AMC Works';
+  const subtitle = howItWorks?.subtitle || 'A structured, transparent 5-step process from building assessment to ongoing reporting.';
   const rawSteps = howItWorks?.steps || [];
-  const steps = (rawSteps.length > 0 ? rawSteps : defaultSteps).filter((s: any) => s.enabled !== false);
+  const steps = (rawSteps.length > 0 ? rawSteps : defaultSteps)
+    .filter((s: any) => s.enabled !== false)
+    .sort((a: any, b: any) => (a.stepNumber || 0) - (b.stepNumber || 0));
 
   if (!steps.length) return null;
 
   return (
-    <section id="how-it-works" className="py-24 relative overflow-hidden bg-[#070D1E]">
+    <section className="py-20 sm:py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-4 py-1.5 rounded-full border border-emerald-500/20">
-            Operational Workflow
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            {title}
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300">
-            {subtitle}
-          </p>
+        <div className="text-left max-w-2xl">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{title}</h2>
+          <p className="mt-3 text-sm sm:text-base text-slate-600">{subtitle}</p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 relative">
           {steps.map((step: any, idx: number) => (
-            <div key={idx} className="relative group text-center flex flex-col items-center">
-              {/* Step Counter Badge */}
-              <div className="relative mb-6">
-                <div className="size-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-xl font-bold shadow-[0_0_25px_rgba(16,185,129,0.4)] group-hover:scale-110 transition-transform">
-                  <DynamicIcon name={step.icon || 'CheckCircle2'} className="size-7 text-white" />
+            <div key={idx} className="relative flex flex-col items-center text-center">
+              <div className="relative mb-5">
+                <div className="size-16 rounded-full bg-white border-2 border-[#008060]/20 flex items-center justify-center text-[#008060] shadow-sm">
+                  <DynamicIcon name={step.icon || 'CheckCircle2'} className="size-6" />
                 </div>
-                <span className="absolute -top-2 -right-2 bg-emerald-500 text-white text-xs font-extrabold size-6 rounded-full flex items-center justify-center border-2 border-[#070D1E]">
-                  {step.stepNumber || idx + 1}
+                <span className="absolute -top-1 -right-1 bg-[#008060] text-white text-[11px] font-extrabold size-6 rounded-full flex items-center justify-center border-2 border-slate-50">
+                  {String(step.stepNumber || idx + 1).padStart(2, '0')}
                 </span>
               </div>
 
-              <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {step.description}
-              </p>
+              <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{step.description}</p>
 
               {idx < steps.length - 1 && (
-                <div className="hidden md:block absolute top-8 -right-4 text-emerald-500/40">
-                  <ArrowRight className="size-6" />
-                </div>
+                <div className="hidden lg:block absolute top-8 left-[calc(50%+40px)] right-[calc(-50%+40px)] border-t-2 border-dashed border-[#008060]/25" />
               )}
             </div>
           ))}
@@ -62,32 +49,9 @@ export function HowItWorks({ howItWorks }: HowItWorksProps) {
 }
 
 const defaultSteps = [
-  {
-    stepNumber: 1,
-    title: 'Request / Ticket Submission',
-    description: 'Resident or CSC hotline creates a ticket with category, priority, and photo proof.',
-    icon: 'FileText',
-    enabled: true,
-  },
-  {
-    stepNumber: 2,
-    title: 'Automated Supervisor Triage',
-    description: 'Complaint is instantly routed to society supervisor desk with SLA deadline warning timers.',
-    icon: 'GitPullRequest',
-    enabled: true,
-  },
-  {
-    stepNumber: 3,
-    title: 'FieldCoordinator Dispatch & Execution',
-    description: 'Supervisor assigns specialized field coordinator who receives push alerts and executes on-site work.',
-    icon: 'Wrench',
-    enabled: true,
-  },
-  {
-    stepNumber: 4,
-    title: 'Verification & Quality Sign-Off',
-    description: 'FieldCoordinator uploads completion photo; resident approves and submits feedback rating.',
-    icon: 'CheckCircle2',
-    enabled: true,
-  },
+  { stepNumber: 1, title: 'Building Assessment', description: 'We analyze your building and existing systems.', icon: 'ClipboardList', enabled: true },
+  { stepNumber: 2, title: 'Asset Mapping', description: 'All assets & systems are mapped and documented.', icon: 'Network', enabled: true },
+  { stepNumber: 3, title: 'AMC Plan & Scope', description: 'Customized AMC plan based on your needs and priorities.', icon: 'FileText', enabled: true },
+  { stepNumber: 4, title: 'Preventive Maintenance', description: 'Scheduled inspections and preventive maintenance.', icon: 'Wrench', enabled: true },
+  { stepNumber: 5, title: 'Reporting & Closure', description: 'Digital reports, issue tracking and timely closure.', icon: 'BarChart3', enabled: true },
 ];

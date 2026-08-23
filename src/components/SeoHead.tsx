@@ -7,9 +7,9 @@ interface SeoHeadProps {
 
 export function SeoHead({ general, seo }: SeoHeadProps) {
   useEffect(() => {
-    const metaTitle = seo?.metaTitle || general?.siteName || 'SocietyOS — Smart Society Management System';
-    const metaDesc = seo?.metaDescription || general?.siteDescription || 'Unified operating system for modern residential societies.';
-    const canonical = seo?.canonicalUrl || 'https://societyos.io';
+    const metaTitle = seo?.metaTitle || general?.siteName || 'BuildCare — Building AMC Solutions';
+    const metaDesc = seo?.metaDescription || general?.siteDescription || 'End-to-end Annual Maintenance Contract solutions for safe, efficient and well-maintained buildings.';
+    const canonical = seo?.canonicalUrl || 'https://www.buildcare.in';
     const ogTitle = seo?.ogTitle || metaTitle;
     const ogDesc = seo?.ogDescription || metaDesc;
     const ogImage = seo?.ogImage || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=630&q=80';
