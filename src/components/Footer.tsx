@@ -1,6 +1,6 @@
-import { Shield, Phone, Mail, MapPin } from 'lucide-react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { DynamicIcon } from './DynamicIcon';
+import { Phone, Mail, MapPin, Globe } from 'lucide-react';
 
 interface FooterProps {
   general: any;
@@ -9,134 +9,166 @@ interface FooterProps {
 }
 
 export function Footer({ general, footer, contact }: FooterProps) {
-  const siteName = general?.siteName || 'BuildCare';
-  const description =
-    footer?.description ||
-    'Professional AMC services that ensure safety, efficiency and peace of mind for your building.';
-  const copyrightText = footer?.copyrightText || '© 2025 BuildCare. All Rights Reserved.';
-  const rawLinks = footer?.links || [];
-  const links = rawLinks.length > 0 ? rawLinks : defaultFooterLinks;
-  const socialLinks = (contact?.socialLinks || defaultSocials).filter((s: any) => s.enabled !== false);
+  const siteName = general?.siteName || 'THE URBAN BUILD CARE';
+  const tagline = general?.tagline || 'Building Maintenance & AMC Solutions';
+  const description = footer?.description || 'Professional AMC services that ensure safety, efficiency and peace of mind for your building.';
+  const copyrightText = footer?.copyrightText || `© ${new Date().getFullYear()} ${siteName}. All Rights Reserved.`;
 
+  const quickLinks = (footer?.links || []).filter((l: any) => l.category === 'Quick Links');
+  const legalLinks = (footer?.links || []).filter((l: any) => l.category === 'Legal');
+  const resourceLinks = (footer?.links || []).filter((l: any) => l.category === 'Resources');
+  const socialLinks = footer?.socialLinks || [];
+
+  const services = [
+    { label: 'Electrical Systems', url: '/services' },
+    { label: 'HVAC Systems', url: '/services' },
+    { label: 'Fire Safety Systems', url: '/services' },
+    { label: 'Plumbing Systems', url: '/services' },
+    { label: 'Civil & Structure', url: '/services' },
+    { label: 'DG & Power Backup', url: '/services' },
+    { label: 'Water Systems', url: '/services' },
+  ];
+
+  const address = contact?.address || general?.address || '123, Business Park, Jaipur, Rajasthan - 302001, India';
   const phone = contact?.phone || general?.supportPhone || '+91 98765 43210';
-  const email = contact?.email || general?.supportEmail || 'info@buildcare.in';
-  const address = contact?.address || general?.address || '';
-
-  const categories = Array.from(new Set(links.map((l: any) => l.category || 'Quick Links')));
+  const email = contact?.email || general?.supportEmail || 'info@theurbanbuildcare.in';
 
   return (
-    <footer className="bg-[#0a2229] border-t border-white/10 pt-16 pb-8 text-slate-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-          {/* Column 1: Brand */}
-          <div className="flex flex-col gap-4">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="size-10 rounded-xl bg-[#008060] flex items-center justify-center text-white shrink-0">
-                <Shield className="size-6 text-white" />
+    <footer className="bg-[#081E1A] text-[#A0AEC0] font-sans">
+      <div className="container mx-auto px-4 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+          
+          {/* Column 1: Company Info */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="bg-white w-10 h-10 rounded flex items-center justify-center hexagon-shape relative">
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00A859" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    <line x1="8" y1="18" x2="8.01" y2="18"></line>
+                    <line x1="16" y1="18" x2="16.01" y2="18"></line>
+                    <line x1="12" y1="14" x2="12.01" y2="14"></line>
+                    <line x1="8" y1="14" x2="8.01" y2="14"></line>
+                    <line x1="16" y1="14" x2="16.01" y2="14"></line>
+                 </svg>
               </div>
-              <span className="text-xl font-extrabold text-white tracking-tight">{siteName}</span>
-            </Link>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xs">{description}</p>
-
-            {socialLinks.length > 0 && (
-              <div className="mt-1 flex items-center gap-3">
-                {socialLinks.map((social: any, i: number) => (
-                  <a
-                    key={i}
-                    href={social.url}
-                    target="_blank"
+              <div className="flex flex-col">
+                <span className="font-bold text-white text-sm tracking-tight leading-none">{siteName}</span>
+              </div>
+            </div>
+            <p className="text-xs text-[#A0AEC0] font-semibold mb-4 leading-relaxed">{tagline}</p>
+            <p className="text-sm leading-relaxed mb-6">{description}</p>
+            
+            <div className="flex gap-3">
+              {socialLinks.map((social: any, idx: number) => {
+                return (
+                  <a 
+                    key={idx} 
+                    href={social.url} 
+                    target="_blank" 
                     rel="noopener noreferrer"
-                    className="size-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#3ddc97] hover:border-[#3ddc97]/40 transition-colors"
-                    aria-label={social.platform}
+                    className="w-8 h-8 rounded-full bg-[#112F28] flex items-center justify-center hover:bg-[#00A859] hover:text-white transition-colors"
+                    title={social.platform}
                   >
-                    <DynamicIcon name={social.platform} fallback="Globe" className="size-4" />
+                    <Globe className="size-4" />
                   </a>
-                ))}
-              </div>
-            )}
+                );
+              })}
+            </div>
           </div>
 
-          {/* Link Columns */}
-          {categories.map((cat: any) => {
-            const catLinks = links.filter((l: any) => (l.category || 'Quick Links') === cat);
-            return (
-              <div key={cat}>
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#3ddc97] mb-4">{cat}</h4>
-                <ul className="flex flex-col gap-2.5">
-                  {catLinks.map((link: any, i: number) => (
-                    <li key={i}>
-                      {link.url.startsWith('http') || link.url.startsWith('tel:') || link.url.startsWith('mailto:') ? (
-                        <a href={link.url} target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined} className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors">
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link to={link.url} className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors">
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-
-          {/* Contact Us column */}
+          {/* Column 2: Quick Links */}
           <div>
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#3ddc97] mb-4">Contact Us</h4>
-            <ul className="flex flex-col gap-3 text-xs sm:text-sm">
-              <li>
-                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
-                  <Phone className="size-3.5 text-[#3ddc97] shrink-0" />
-                  {phone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${email}`} className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
-                  <Mail className="size-3.5 text-[#3ddc97] shrink-0" />
-                  {email}
-                </a>
-              </li>
-              {address && (
-                <li className="flex items-start gap-2 text-slate-300">
-                  <MapPin className="size-3.5 text-[#3ddc97] shrink-0 mt-0.5" />
-                  <span>{address}</span>
+            <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+              Quick Links
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#00A859]"></span>
+            </h3>
+            <ul className="space-y-3">
+              {quickLinks.map((link: any, idx: number) => (
+                <li key={idx}>
+                  <Link to={link.url} className="text-sm hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
                 </li>
-              )}
+              ))}
             </ul>
           </div>
-        </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          {/* Column 3: Our Services */}
+          <div>
+            <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+              Our Services
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#00A859]"></span>
+            </h3>
+            <ul className="space-y-3">
+              {services.map((service, idx) => (
+                <li key={idx}>
+                  <Link to={service.url} className="text-sm hover:text-white transition-colors">
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Resources */}
+          <div>
+            <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+              Resources
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#00A859]"></span>
+            </h3>
+            <ul className="space-y-3">
+              {resourceLinks.map((link: any, idx: number) => (
+                <li key={idx}>
+                  <Link to={link.url} className="text-sm hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 5: Contact Us */}
+          <div className="lg:col-span-1">
+            <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+              Contact Us
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#00A859]"></span>
+            </h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3 text-sm">
+                <Phone className="size-5 shrink-0 text-[#00A859] mt-0.5" />
+                <span>{phone}</span>
+              </li>
+              <li className="flex items-start gap-3 text-sm">
+                <Mail className="size-5 shrink-0 text-[#00A859] mt-0.5" />
+                <span>{email}</span>
+              </li>
+              <li className="flex items-start gap-3 text-sm">
+                <MapPin className="size-5 shrink-0 text-[#00A859] mt-0.5" />
+                <span className="leading-relaxed">{address}</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="bg-[#051411] py-4">
+        <div className="container mx-auto px-4 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <p>{copyrightText}</p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-[#3ddc97] transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-[#3ddc97] transition-colors">Terms & Conditions</a>
+          <div className="flex gap-4">
+            {legalLinks.map((link: any, idx: number) => (
+              <React.Fragment key={idx}>
+                <Link to={link.url} className="hover:text-white transition-colors">
+                  {link.label}
+                </Link>
+                {idx < legalLinks.length - 1 && <span>|</span>}
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </div>
     </footer>
   );
 }
-
-const defaultFooterLinks = [
-  { label: 'Home', url: '/', category: 'Quick Links' },
-  { label: 'About Us', url: '/about', category: 'Quick Links' },
-  { label: 'AMC Plans', url: '/amc-plans', category: 'Quick Links' },
-  { label: 'Buildings We Maintain', url: '/buildings', category: 'Quick Links' },
-  { label: 'Contact Us', url: '/contact', category: 'Quick Links' },
-
-  { label: 'Blogs', url: '/resources', category: 'Resources' },
-  { label: 'Case Studies', url: '/resources', category: 'Resources' },
-  { label: 'Maintenance Tips', url: '/resources', category: 'Resources' },
-  { label: 'FAQs', url: '/resources', category: 'Resources' },
-  { label: 'Downloads', url: '/resources', category: 'Resources' },
-];
-
-const defaultSocials = [
-  { platform: 'Linkedin', url: 'https://www.linkedin.com/', enabled: true },
-  { platform: 'Facebook', url: 'https://www.facebook.com/', enabled: true },
-  { platform: 'Instagram', url: 'https://www.instagram.com/', enabled: true },
-  { platform: 'Youtube', url: 'https://www.youtube.com/', enabled: true },
-];

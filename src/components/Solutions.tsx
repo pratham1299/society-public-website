@@ -1,136 +1,109 @@
-import { useState } from 'react';
-import { CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { DynamicIcon } from './DynamicIcon';
+import { ArrowLeft, ArrowRight, Zap, Thermometer, Shield, Droplet, Battery, Leaf, Settings } from 'lucide-react';
+import { useRef } from 'react';
 
 interface SolutionsProps {
   solutions: any;
 }
 
 export function Solutions({ solutions }: SolutionsProps) {
-  const title = solutions?.title || 'AMC Plans Built Around Your Building';
-  const subtitle =
-    solutions?.subtitle ||
-    'Choose a maintenance plan tailored to your building type, scope, and budget — with no hidden costs.';
-  const rawItems = solutions?.items || [];
-  const items = (rawItems.length > 0 ? rawItems : defaultSolutions).filter((i: any) => i.enabled !== false);
+  if (!solutions) return null;
 
-  const [activeTab, setActiveTab] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  if (!items.length) return null;
-  const current = items[activeTab] || items[0];
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const scrollAmount = 350;
+      scrollRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  const getIcon = (iconName: string) => {
+    switch (iconName?.toLowerCase()) {
+      case 'zap': return <Zap className="size-6 text-white" />;
+      case 'thermometer': return <Thermometer className="size-6 text-white" />;
+      case 'shield': return <Shield className="size-6 text-white" />;
+      case 'droplet': return <Droplet className="size-6 text-white" />;
+      case 'battery': return <Battery className="size-6 text-white" />;
+      case 'leaf': return <Leaf className="size-6 text-white" />;
+      default: return <Settings className="size-6 text-white" />;
+    }
+  };
+
+  const services = solutions.items || [];
 
   return (
-    <section className="py-20 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="text-xs font-bold text-[#008060] uppercase tracking-widest bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-100">
-            AMC Plans
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{title}</h2>
-          <p className="mt-4 text-base text-slate-600">{subtitle}</p>
+    <section className="py-20 lg:py-28 bg-[#f4f7f6] overflow-hidden">
+      <div className="container mx-auto px-4 lg:px-8">
+        
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+           <div>
+             <span className="text-xs font-bold text-[#00A859] tracking-widest uppercase mb-3 block">
+               OUR SERVICES
+             </span>
+             <h2 className="text-3xl md:text-4xl font-extrabold text-[#1a1a1a] max-w-xl leading-tight">
+               {solutions.title}
+             </h2>
+           </div>
+           
+           <div className="flex items-center gap-3">
+              <button 
+                onClick={() => scroll('left')}
+                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-[#00A859] hover:border-[#00A859] hover:text-white transition-colors bg-white text-gray-700 shadow-sm"
+              >
+                <ArrowLeft className="size-5" />
+              </button>
+              <button 
+                onClick={() => scroll('right')}
+                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-[#00A859] hover:border-[#00A859] hover:text-white transition-colors bg-white text-gray-700 shadow-sm"
+              >
+                <ArrowRight className="size-5" />
+              </button>
+           </div>
         </div>
 
-        {/* Tab Buttons */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-          {items.map((item: any, idx: number) => (
-            <button
-              key={item.id || idx}
-              onClick={() => setActiveTab(idx)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === idx
-                  ? 'bg-[#008060] text-white shadow-sm'
-                  : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-slate-900 hover:border-slate-300'
-              }`}
-            >
-              {item.targetAudience}
-            </button>
-          ))}
+        {/* Carousel */}
+        <div 
+          ref={scrollRef}
+          className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory hide-scrollbar"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {services.map((item: any, idx: number) => {
+            const defaultImages = [
+              'https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=500&q=80',
+              'https://images.unsplash.com/photo-1581092921461-7031e4bf0e5f?w=500&q=80',
+              'https://images.unsplash.com/photo-1616422285623-14ff0183b38c?w=500&q=80',
+              'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=500&q=80',
+              'https://images.unsplash.com/photo-1599557434251-50e054baecfc?w=500&q=80',
+              'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&q=80'
+            ];
+            const bgImage = defaultImages[idx % defaultImages.length];
+
+            return (
+              <div key={idx} className="min-w-[300px] max-w-[300px] md:min-w-[350px] md:max-w-[350px] snap-start shrink-0 relative bg-white rounded-2xl shadow-sm border border-gray-100 overflow-visible group hover:shadow-lg transition-shadow">
+                 <div className="h-48 w-full rounded-t-2xl overflow-hidden relative">
+                    <img src={bgImage} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                 </div>
+                 
+                 {/* Floating Icon */}
+                 <div className="absolute top-[164px] left-6 w-14 h-14 bg-[#00A859] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                    {getIcon(item.icon)}
+                 </div>
+
+                 <div className="pt-12 pb-8 px-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{item.description}</p>
+                 </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Active Solution Content Card */}
-        {current && (
-          <div className="mt-12 rounded-3xl p-8 lg:p-12 border border-slate-200 shadow-sm max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-100 text-[#008060] text-xs font-bold mb-4">
-                <DynamicIcon name={current.icon || 'ShieldCheck'} className="size-4" />
-                <span>{current.targetAudience} Plan</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{current.title}</h3>
-              <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">{current.description}</p>
-
-              <div className="mt-8 flex items-center gap-3">
-                <Link
-                  to="/contact"
-                  className="bg-[#008060] hover:bg-[#00664d] text-xs sm:text-sm font-bold text-white px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-sm"
-                >
-                  Get This Plan
-                  <ArrowRight className="size-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#008060] mb-4 flex items-center gap-2">
-                <ShieldCheck className="size-4" /> What's Included
-              </h4>
-              <ul className="flex flex-col gap-3">
-                {(current.benefits || []).map((b: string, i: number) => (
-                  <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
-                    <CheckCircle2 className="size-4 text-[#008060] shrink-0 mt-0.5" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
       </div>
+      <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; }`}</style>
     </section>
   );
 }
-
-const defaultSolutions = [
-  {
-    id: 'sol-1',
-    targetAudience: 'Essential',
-    title: 'Essential AMC Plan',
-    description: 'Core preventive maintenance covering electrical, plumbing, and fire safety systems with quarterly inspections.',
-    icon: 'ShieldCheck',
-    benefits: [
-      'Quarterly preventive inspections',
-      'Electrical, plumbing & fire safety coverage',
-      'Digital inspection reports',
-      'Standard response SLA',
-    ],
-    enabled: true,
-  },
-  {
-    id: 'sol-2',
-    targetAudience: 'Standard',
-    title: 'Standard AMC Plan',
-    description: 'Comprehensive coverage of all building systems with monthly inspections and a dedicated response team.',
-    icon: 'Wrench',
-    benefits: [
-      'Monthly preventive inspections',
-      'All-systems coverage incl. HVAC & DG',
-      'Dedicated building team',
-      'Priority response SLA',
-    ],
-    enabled: true,
-  },
-  {
-    id: 'sol-3',
-    targetAudience: 'Premium',
-    title: 'Premium AMC Plan',
-    description: '24/7 on-call engineers, full system coverage, and detailed monthly health reports for critical facilities.',
-    icon: 'Sparkles',
-    benefits: [
-      '24/7 on-call breakdown support',
-      'Full system coverage incl. civil & structure',
-      'Monthly digital health report',
-      'Fastest response SLA',
-    ],
-    enabled: true,
-  },
-];

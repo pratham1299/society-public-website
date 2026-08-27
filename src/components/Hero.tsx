@@ -1,144 +1,122 @@
-import { ArrowRight, CalendarClock } from 'lucide-react';
+import { ArrowRight, AlertTriangle, Calendar, Smartphone, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { DynamicIcon } from './DynamicIcon';
 
 interface HeroProps {
   hero: any;
+  statistics?: any;
 }
 
-const statusStyles: Record<string, string> = {
-  operational: 'text-emerald-600',
-  inspected: 'text-sky-600',
-  issue: 'text-amber-600',
-};
+export function Hero({ hero, statistics }: HeroProps) {
+  if (!hero) return null;
 
-export function Hero({ hero }: HeroProps) {
-  const title = hero?.title || 'We Maintain. You Focus. We Prevent. You Save.';
-  const [line1, line2, line3, line4] = title.split('. ').map((l: string, i: number, arr: string[]) =>
-    i < arr.length - 1 ? `${l}.` : l
-  );
-  const subtitle =
-    hero?.subtitle ||
-    'End-to-end Annual Maintenance Contract solutions for safe, efficient and well-maintained buildings – all year round.';
-  const primaryCtaText = hero?.primaryCtaText || 'Get AMC Proposal';
-  const primaryCtaLink = hero?.primaryCtaLink || '/contact';
-  const secondaryCtaText = hero?.secondaryCtaText || 'Explore More';
-  const secondaryCtaLink = hero?.secondaryCtaLink || '/about';
-  const heroImage =
-    hero?.heroImage ||
-    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&h=900&q=80';
-  const heroImageAlt = hero?.heroImageAlt || 'Modern commercial building maintained by BuildCare';
-
-  const widget = hero?.dashboardWidget || {};
-  const widgetTitle = widget.title || 'Building Health Dashboard';
-  const widgetItems = (widget.items?.length > 0 ? widget.items : defaultDashboardItems).sort(
-    (a: any, b: any) => (a.order || 0) - (b.order || 0)
-  );
-  const nextMaintenanceLabel = widget.nextMaintenanceLabel || 'Next Preventive Maintenance';
-  const nextMaintenanceDate = widget.nextMaintenanceDate || '';
-
-  const highlights = (hero?.highlights?.length > 0 ? hero.highlights : defaultHighlights)
-    .filter((h: any) => h.enabled !== false)
-    .sort((a: any, b: any) => (a.order || 0) - (b.order || 0));
+  const titleParts = (hero.title || '').split('Problems Begin.');
+  const primaryCtaText = hero.primaryCtaText || 'Get AMC Proposal';
+  const primaryCtaLink = hero.primaryCtaLink || '/contact';
+  const secondaryCtaText = hero.secondaryCtaText || 'Our Approach';
+  const secondaryCtaLink = hero.secondaryCtaLink || '/approach';
+  const statsItems = (statistics?.items || []).filter((s: any) => s.enabled);
 
   return (
-    <section className="relative pt-6 pb-16 md:pt-10 md:pb-20 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left: Copy */}
-          <div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-              <span className="block">{line1}</span>
-              <span className="block">{line2}</span>
-              <span className="block text-[#008060]">{line3}</span>
-              <span className="block text-[#008060]">{line4}</span>
-            </h1>
+    <section className="relative bg-[#f4f7f6] pt-12 lg:pt-20 pb-16 lg:pb-24 overflow-hidden">
+      
+      {/* Background decoration (optional diagonal cut) */}
+      <div className="absolute inset-0 z-0 hidden lg:block">
+         <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-white" style={{ clipPath: 'polygon(20% 0, 100% 0, 100% 100%, 0% 100%)' }}></div>
+      </div>
 
-            <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-lg leading-relaxed">
-              {subtitle}
+      <div className="container mx-auto px-4 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          
+          {/* Left Column: Text & CTAs */}
+          <div className="max-w-xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111827] leading-[1.1] tracking-tight mb-6">
+              {titleParts[0]}
+              {titleParts.length > 1 && (
+                <span className="text-[#008751]">Problems Begin.</span>
+              )}
+            </h1>
+            
+            <p className="text-lg text-[#6b7280] mb-10 leading-relaxed">
+              {hero.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-start gap-4">
+            <div className="flex flex-col sm:flex-row items-center gap-4 mb-12">
               <Link
                 to={primaryCtaLink}
-                className="w-full sm:w-auto bg-[#008060] hover:bg-[#00664d] text-sm sm:text-base font-bold text-white px-7 py-3.5 rounded shadow-sm hover:shadow transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto bg-[#092a1d] hover:bg-[#008751] text-white font-bold px-8 py-4 rounded-md transition-colors flex items-center justify-center gap-2 shadow-sm"
               >
-                {primaryCtaText}
-                <ArrowRight className="size-4" />
+                {primaryCtaText} <ArrowRight className="size-5" />
               </Link>
               <Link
                 to={secondaryCtaLink}
-                className="w-full sm:w-auto text-sm sm:text-base font-semibold text-slate-800 bg-white border border-slate-300 hover:border-[#008060] hover:text-[#008060] px-7 py-3.5 rounded transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto bg-transparent border-2 border-[#092a1d] text-[#092a1d] hover:bg-[#092a1d] hover:text-white font-bold px-8 py-3.5 rounded-md transition-colors flex items-center justify-center gap-2"
               >
-                {secondaryCtaText}
-                <ArrowRight className="size-4" />
+                {secondaryCtaText} <ArrowRight className="size-5" />
               </Link>
             </div>
 
-            {/* Highlights row */}
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {highlights.map((h: any) => (
-                <div key={h.id || h.label} className="flex flex-col items-start gap-2">
-                  <div className="size-9 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#008060]">
-                    <DynamicIcon name={h.icon || 'ShieldCheck'} className="size-4" />
+            {/* Mobile App Promo */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+               <div className="bg-[#e6f3ee] p-3 rounded-full shrink-0">
+                  <Smartphone className="size-6 text-[#008751]" />
+               </div>
+               <div>
+                  <p className="text-sm font-semibold text-gray-800 mb-2">Manage, track & raise requests on the go.</p>
+                  <div className="flex items-center gap-2">
+                     <span className="text-xs bg-black text-white px-3 py-1.5 rounded font-medium cursor-pointer hover:bg-gray-800">Google Play</span>
+                     <span className="text-xs bg-black text-white px-3 py-1.5 rounded font-medium cursor-pointer hover:bg-gray-800">App Store</span>
                   </div>
-                  <span className="text-xs font-semibold text-slate-600 leading-snug">{h.label}</span>
-                </div>
-              ))}
+               </div>
             </div>
           </div>
 
-          {/* Right: Image + floating dashboard widget */}
+          {/* Right Column: Visual Card */}
           <div className="relative">
-            <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-100">
-              <img src={heroImage} alt={heroImageAlt} className="w-full h-[380px] sm:h-[460px] object-cover" />
-            </div>
+             {/* Large background image for the right side */}
+             <div className="hidden lg:block absolute inset-0 -right-20 -top-10 -bottom-10 rounded-2xl overflow-hidden shadow-2xl z-0" style={{ transform: 'perspective(1000px) rotateY(-5deg) scale(0.9)' }}>
+                <img src={hero.heroImage} alt="Modern building" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-[#092a1d]/20"></div>
+             </div>
 
-            {/* Floating Building Health Dashboard card */}
-            <div className="hidden md:block absolute -bottom-10 -right-6 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 p-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-xs font-extrabold text-slate-800 uppercase tracking-wide">{widgetTitle}</h3>
-              </div>
-              <ul className="mt-3 flex flex-col gap-2.5">
-                {widgetItems.map((item: any) => (
-                  <li key={item.id || item.label} className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600">{item.label}</span>
-                    <span className={`font-bold ${statusStyles[item.statusType] || 'text-emerald-600'}`}>
-                      {item.status}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {nextMaintenanceDate && (
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-semibold text-slate-500">{nextMaintenanceLabel}</p>
-                    <p className="text-sm font-extrabold text-slate-900">{nextMaintenanceDate}</p>
-                  </div>
-                  <div className="size-9 rounded-lg bg-[#008060] flex items-center justify-center text-white shrink-0">
-                    <CalendarClock className="size-4" />
-                  </div>
+             {/* Floating Building Status Card */}
+             <div className="relative z-10 bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-6 md:p-8 max-w-sm mx-auto lg:ml-auto lg:mr-0 border border-gray-100">
+                <div className="flex items-center justify-between mb-6">
+                   <h3 className="text-sm font-bold text-gray-400 tracking-wider">YOUR BUILDING STATUS</h3>
+                   <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                      <div className="w-4 h-4 rounded-full bg-gray-300"></div>
+                   </div>
                 </div>
-              )}
-            </div>
+
+                <div className="space-y-4 mb-6">
+                   {statsItems.map((item: any) => {
+                      const isAlert = item.value.toLowerCase().includes('issue');
+                      return (
+                         <div key={item.id} className="flex justify-between items-center py-1">
+                            <span className="font-semibold text-gray-800 text-sm">{item.label}</span>
+                            <div className="flex items-center gap-2">
+                               <span className={`text-xs font-bold ${isAlert ? 'text-[#dc2626]' : 'text-gray-500'}`}>{item.value}</span>
+                               <div className={`w-5 h-5 rounded-full flex items-center justify-center ${isAlert ? 'bg-[#fef2f2]' : 'bg-[#e6f3ee]'}`}>
+                                  {isAlert ? <AlertTriangle className="size-3 text-[#dc2626]" /> : <Check className="size-3 text-[#008751]" strokeWidth={3} />}
+                               </div>
+                            </div>
+                         </div>
+                      );
+                   })}
+                </div>
+
+                <div className="bg-[#f4f7f6] rounded-xl p-4 flex items-center justify-between">
+                   <div>
+                      <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">Next Preventive Maintenance</p>
+                      <p className="text-sm font-bold text-gray-800">24 Aug 2025</p>
+                   </div>
+                   <div className="bg-white p-2 rounded shadow-sm">
+                      <Calendar className="size-5 text-[#008751]" />
+                   </div>
+                </div>
+             </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-const defaultDashboardItems = [
-  { id: 'dash-1', label: 'Electrical Systems', status: 'Operational', statusType: 'operational' },
-  { id: 'dash-2', label: 'HVAC Systems', status: 'Operational', statusType: 'operational' },
-  { id: 'dash-3', label: 'Fire Safety Systems', status: 'Inspected', statusType: 'inspected' },
-  { id: 'dash-4', label: 'Plumbing Systems', status: '1 Issue Open', statusType: 'issue' },
-  { id: 'dash-5', label: 'DG & Power Backup', status: 'Operational', statusType: 'operational' },
-];
-
-const defaultHighlights = [
-  { id: 'hl-1', icon: 'CalendarCheck', label: 'Planned Maintenance', enabled: true },
-  { id: 'hl-2', icon: 'Headset', label: '24/7 Breakdown Support', enabled: true },
-  { id: 'hl-3', icon: 'Users', label: 'Skilled & Verified Engineers', enabled: true },
-  { id: 'hl-4', icon: 'Cpu', label: 'Technology Driven', enabled: true },
-];

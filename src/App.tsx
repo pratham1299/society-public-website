@@ -7,9 +7,9 @@ import { Loader2 } from 'lucide-react';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
-import { AmcPlansPage } from './pages/AmcPlansPage';
+import { ApproachPage } from './pages/ApproachPage';
 import { BuildingsPage } from './pages/BuildingsPage';
-import { ResourcesPage } from './pages/ResourcesPage';
+import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
 
 export function App() {
@@ -22,7 +22,7 @@ export function App() {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center text-slate-900">
         <Loader2 className="size-10 text-[#008060] animate-spin mb-4" />
-        <p className="text-sm font-semibold tracking-wider uppercase text-[#008060]">Loading BuildCare...</p>
+        <p className="text-sm font-semibold tracking-wider uppercase text-[#008060]">Loading The Urban Build Care...</p>
       </div>
     );
   }
@@ -44,10 +44,10 @@ export function App() {
       <main className="min-h-[calc(100vh-400px)] pt-[104px] sm:pt-[112px]">
         <Routes>
           <Route path="/" element={<HomePage content={content} />} />
-          <Route path="/about" element={<AboutPage content={content} />} />
-          <Route path="/amc-plans" element={<AmcPlansPage content={content} />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/approach" element={<ApproachPage content={content} />} />
           <Route path="/buildings" element={<BuildingsPage content={content} />} />
-          <Route path="/resources" element={<ResourcesPage content={content} />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/contact" element={<ContactPage content={content} />} />
         </Routes>
       </main>
